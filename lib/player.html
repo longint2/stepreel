@@ -1,0 +1,91 @@
+<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#151b28;font:15px/1.55 system-ui,sans-serif}main{max-width:1380px;margin:auto;padding:24px 3.6% 40px}header,.row,footer,.brand{display:flex;align-items:center;gap:12px}header,footer{justify-content:space-between}header{margin-bottom:24px}.brand{font-weight:760;font-size:20px;letter-spacing:-.8px}.logo{background:#3235d7;border-radius:9px;width:33px;height:33px;display:grid;place-items:center;color:white}.brand svg{width:21px}#state{color:#146340;font-size:13px;font-weight:650}#state.warn,.warning{color:#a34412}h1{font-size:clamp(22px,3vw,34px);letter-spacing:-1px;line-height:1.25;margin:0 0 20px}section{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:22px}article,aside{background:white;border-radius:18px;border:1px solid #dfe2e8;overflow:hidden}article{min-width:0}.screen{position:relative;overflow:hidden;aspect-ratio:8/5;background:#e8eaf1}.frame{width:100%;height:100%;position:relative;transform-origin:0 0}.frame img{width:100%;height:100%;display:block}.ring{position:absolute;border:3px solid #fa591b;box-shadow:0 0 0 2px #fff9,0 0 0 200vmax #0d132315;border-radius:8px;min-width:0;background:transparent;padding:0;cursor:pointer}.ring:hover{background:#fe8d2530}.ring:focus-visible{outline:4px solid #2020ee}.caption{padding:20px 24px 8px;min-height:110px;overflow-wrap:anywhere}h2{font-size:21px;margin:0 0 6px;letter-spacing:-.3px}p{margin:0;color:#525e71;font-size:16px}aside{padding:14px;align-self:start}h3{margin:4px 8px 14px;color:#667086;letter-spacing:1px;font-size:13px}button{border:0;border-radius:9px;background:#f0f1f6;color:#161c29;font:inherit;cursor:pointer;font-weight:600;padding:9px 14px}button:disabled{opacity:.45;cursor:default}button:hover:enabled{filter:brightness(.96)}nav button{padding:14px 10px;background:white;font-size:14px;text-align:left;display:flex;width:100%;align-items:center;gap:10px}nav button[aria-current=true]{color:#3133c6;background:#eeefff}i{font:600 12px ui-monospace,monospace;border:1px solid #dce0e9;padding:5px;border-radius:7px}nav button[aria-current=true] i,#next{color:white;background:#3639d9;border-color:transparent}footer{padding:15px 24px 21px}#pos{font:600 13px ui-monospace,monospace;color:#656f80}#progress{height:4px;background:#4646ee}.warning{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.warning:not(:empty){margin-top:12px;padding:12px;background:#fff2e9;border-radius:8px}#missing{position:absolute;top:40%;left:5%;right:5%;text-align:center}#missing:empty{display:none}#removed{padding:0 5px}.video{background:#101827;color:white}.video main{max-width:none;padding:0}.video header,.video h1,.video aside,.video footer,.video #progress{display:none}.video section{display:block}.video article{background:none;border:0;display:grid;grid-template-columns:340px 880px;align-items:center;width:1280px;height:720px;padding:0 30px}.video .screen{order:2;border-radius:16px}.video .caption{padding:30px 30px 30px 10px}.video h2{font-size:33px;text-wrap:balance;line-height:1.32;margin:32px 0 16px}.video p{font-size:23px;text-wrap:pretty;color:#dce2f0}.video #stamp{font-weight:700;letter-spacing:.3px;color:#a2b1ff;font-size:19px}#stamp{display:none}.video #stamp{display:block}
+@media(max-width:900px){section{grid-template-columns:1fr}aside{width:100%}.ring{border-width:2px}main{padding:16px 3%}.caption,footer{padding:15px}h2{font-size:18px}p{font-size:15px}footer{gap:5px}.row{gap:6px}button{padding:8px 10px;font-size:14px}}
+
+#tip{display:none;position:absolute;width:33px;height:42px;pointer-events:none;filter:drop-shadow(0 3px 3px #0005)}
+.video #tip{display:block}
+.video{background:radial-gradient(ellipse at 88% 20%,#263e64,#141c36 49%,#0d1427)}
+.video article{padding:0 42px 0 32px;grid-template-columns:344px 862px}
+.video .screen{box-shadow:0 22px 60px #080d2370,0 0 0 1px #ffffff35}
+.video #stamp{color:#98e1cd;font:600 17px system-ui;letter-spacing:.4px}
+.video h2{font-size:32px;line-height:1.39;margin:22px 0 18px}
+.video p{font-size:22px;line-height:1.6;color:#d3dbee;word-break:normal}
+#marks{display:none}.video #marks{display:flex;gap:7px;margin-top:30px}
+#marks div{width:36px;height:5px;background:#ffffff29;border-radius:6px}#marks .done{background:#81e5c2}
+#marks .now{background:white}
+@media(prefers-reduced-motion:no-preference){body:not(.video) .frame{transition:transform .28s ease-in-out}}
+</style>
+<main><header><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6M4 12h4M4 19h6M13 7l8 5-8 5z"/></svg></span>StepReel</div><div id="state"></div></header>
+<h1></h1><section><article><div class="screen"><div class="frame"><img alt=""><button class="ring"></button></div><svg id="tip" viewBox="0 0 36 44" aria-hidden="true"><path d="M3 3L31 23L19 24L26 38L19 41L12 27L4 35Z" fill="#101c31" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg><div id="missing"></div></div><div id="progress"></div>
+<div class="caption" aria-live="polite"><div id="stamp"></div><h2></h2><p></p><div id="marks"></div><div class="warning"></div></div>
+<footer><span id="pos"></span><div class="row"><button id="prev"></button><button id="play"></button><button id="next"></button></div></footer></article>
+<aside><h3></h3><nav></nav><div class="warning" id="removed"></div></aside></section></main>
+<script>
+const data=__DATA__,steps=data.steps,n=steps.length,$=s=>document.querySelector(s),zh=data.locale.startsWith('zh'),t=(a,b)=>zh?a:b;
+document.documentElement.lang=data.locale;
+document.title=$('h1').textContent=data.title;
+$('#state').textContent=data.ok?t('✓ 操作已完成','✓ Replay complete'):t('需复核 · 草稿','Review draft');
+$('#state').classList.toggle('warn',!data.ok);
+if(data.orderChanged)$('#removed').textContent=t('步骤顺序发生变化。','Step order changed. ');
+if(data.removed.length)$('#removed').textContent+=t('缺少步骤 ','Removed steps ')+data.removed.join(', ');
+$('h3').textContent=t('操作步骤','CHAPTERS');$('#prev').textContent=t('上一步','Back');
+let index=0,timer=null;
+const num=i=>String(i+1).padStart(2,'0');
+steps.forEach((s,i)=>{
+ const btn=document.createElement('button'),id=document.createElement('i');
+ id.textContent=s.status==='pass'?num(i):'!';
+ btn.append(id,document.createTextNode(s.title));
+ if(n<=8)$('#marks').append(document.createElement('div'));
+ btn.onclick=()=>go(i);$('nav').append(btn);
+});
+function zoom(k){
+ const s=steps[index],b=s.box;if(!b)return;
+ const z=1+(Math.min(s.zoom,1152/(b.width+22),720/(b.height+22))-1)*k;
+ const move=(center,size)=>Math.min(0,Math.max(1-z,.5-center/size*z))*100;
+ $('.frame').style.transform='translate('+move(b.x+b.width/2,1152)+'%,'+move(b.y+b.height/2,720)+'%) scale('+z+')';
+}
+function show(i){
+ index=i;const s=steps[i],box=s.box;
+ Array.from($('nav').children).forEach((btn,j)=>btn.setAttribute('aria-current',j===i));
+ Array.from($('#marks').children).forEach((bar,j)=>bar.className=j<i?'done':j===i?'now':'');
+ $('#pos').textContent=num(i)+' / '+num(n-1);$('#progress').style.width=(i+1)/n*100+'%';
+ $('#stamp').textContent=data.title.split(' · ')[0]+'    ·    '+num(i)+' / '+num(n-1);
+ $('h2').textContent=s.title;$('p').textContent=s.caption||'';
+ $('#prev').disabled=!i;$('#next').textContent=i===n-1?t('从头看','Restart'):t('下一步 →','Next →');
+ $('.ring').ariaLabel=$('#next').textContent;
+ $('.frame').hidden=!s.image;$('#missing').textContent=s.image?'':s.status==='blocked'?t('操作未完成','Step blocked'):t('前置步骤失败，已跳过','Skipped after a blocked step');
+ $('.caption .warning').textContent=s.error?s.error.at+' · '+s.error.reason:(s.differences||[]).map(d=>d.key+'   '+(d.was??'∅')+' → '+(d.now??'∅')).join('\n');
+ if(!s.image)return;
+ $('img').src=s.image;$('img').alt=s.title;
+ const size=(n,max)=>n/max*100+'%';
+ Object.assign($('.ring').style,{left:size(box.x-5,1152),top:size(box.y-5,720),width:size(box.width+10,1152),height:size(box.height+10,720)});
+ zoom(1);
+}
+function stop(){clearTimeout(timer);timer=null;$('#play').textContent=t('▶ 播放','▶ Play')}
+function go(i){stop();show((i+n)%n)}
+function play(){
+ if(timer)return stop();
+ if(index===n-1)show(0);
+ $('#play').textContent=t('暂停','Pause');
+ const tick=()=>{timer=setTimeout(()=>{if(index===n-1)return stop();show(index+1);tick()},1000*(steps[index].seconds||5))};
+ tick();
+}
+$('#play').onclick=play;$('.ring').onclick=$('#next').onclick=()=>go(index+1);$('#prev').onclick=()=>go(index-1);
+document.onkeydown=e=>{if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft'&&index)go(index-1)};
+go(0);
+window.frameAt=async(i,k)=>{
+ document.body.className='video';if(index!==i)show(i);
+ const f=Math.min(1,k*1.25);
+ zoom(f*f*(3-2*f));
+ await $('img').decode();await document.fonts.ready;
+ const a=$('.screen').getBoundingClientRect(),b=$('.ring').getBoundingClientRect();
+ const travel=1-f*f*(3-2*f),x=Math.min(a.width-39,b.right-a.left-12),y=Math.min(a.height-47,b.bottom-a.top-9);
+ const dx=x<a.width*.5?114:-114,dy=y<a.height*.5?76:-76;
+ const tip=$('#tip');
+ tip.style.left=(x+dx*travel)+'px';tip.style.top=(y+dy*travel-16*Math.sin(Math.PI*travel))+'px';
+ tip.style.transform='scale('+(1-.17*Math.sin(Math.max(0,(k-.8)*5)*Math.PI))+')';
+ tip.style.opacity=Math.min(1,8*k);
+ return ['h2','p','#stamp'].every(sel=>$(sel).scrollWidth<=$(sel).clientWidth)&&$('.caption').offsetHeight<700;
+}
+</script></html>

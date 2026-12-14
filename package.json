@@ -1,0 +1,12 @@
+{
+  "name": "stepreel-local",
+  "version": "0.2.0",
+  "description": "Replay browser guides, verify the copy and export illustrated tutorials offline.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "bin": { "stepreel": "./cli.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": { "test":"node --test test/*.test.mjs", "demo":"node cli.mjs run examples/cost.json -o build/cost" },
+  "dependencies": { "playwright-core":"1.65.2" }
+}

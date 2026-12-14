@@ -1,0 +1,90 @@
+{
+  "title": "AgentCost \u00b7 Review usage by date",
+  "page": "cost.html",
+  "locale": "en-US",
+  "steps": [
+    {
+      "id": "start",
+      "title": "Check the dates",
+      "focus": "#pick",
+      "read": {
+        "dates": "#dates",
+        "sum": "#value"
+      },
+      "say": "The report opens on {dates} with an estimate of {sum}. Click the date picker."
+    },
+    {
+      "id": "range",
+      "title": "Select a week",
+      "do": [
+        [
+          "click",
+          "#pick"
+        ]
+      ],
+      "focus": "#week",
+      "zoom": 1.65,
+      "read": {
+        "label": "#week"
+      },
+      "say": "Choose \u201c{label}\u201d to inspect the latest week."
+    },
+    {
+      "id": "week",
+      "title": "Verify the estimate",
+      "do": [
+        [
+          "click",
+          "#week"
+        ]
+      ],
+      "focus": "#value",
+      "zoom": 1.32,
+      "read": {
+        "dates": "#dates",
+        "sum": "#value"
+      },
+      "expect": {
+        "sum": "$6.93",
+        "dates": "Dec 6 \u2013 12, 2026"
+      },
+      "say": "The sample shows {sum} for {dates}. Rates are fictional."
+    },
+    {
+      "id": "menu",
+      "title": "Expand the range",
+      "do": [
+        [
+          "click",
+          "#pick"
+        ]
+      ],
+      "focus": "#all",
+      "zoom": 1.65,
+      "read": {
+        "label": "#all"
+      },
+      "say": "Open the calendar again and choose \u201c{label}\u201d."
+    },
+    {
+      "id": "all",
+      "title": "Check the total",
+      "do": [
+        [
+          "click",
+          "#all"
+        ]
+      ],
+      "focus": "#value",
+      "zoom": 1.23,
+      "read": {
+        "dates": "#dates",
+        "sum": "#value"
+      },
+      "expect": {
+        "sum": "$45.50"
+      },
+      "say": "The estimate for {dates} is {sum}. Check your invoice for actual charges."
+    }
+  ]
+}

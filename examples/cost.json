@@ -1,11 +1,95 @@
 {
-  "title":"AgentCost · 查看一段时间的用量",
-  "page":"cost.html","locale":"zh-CN",
-  "steps":[
-    {"id":"start","title":"先确认统计区间","focus":"#pick","read":{"dates":"#dates","sum":"#value"},"say":"默认显示 {dates}，示例 API 估值为 {sum}。点击右上角的日期。"},
-    {"id":"range","title":"选择最近一周","do":[["click","#pick"]],"focus":"#week","zoom":1.65,"read":{"label":"#week"},"say":"在日期菜单中选择「{label}」，单独查看最近一周的用量。"},
-    {"id":"week","title":"核对近 7 天的估值","do":[["click","#week"]],"focus":"#value","zoom":1.32,"read":{"dates":"#dates","sum":"#value"},"expect":{"sum":"$6.93","dates":"2026年12月6日–12日"},"say":"{dates} 的 API 估值为 {sum}。这里使用虚构费率。"},
-    {"id":"menu","title":"切换到完整记录","do":[["click","#pick"]],"focus":"#all","zoom":1.65,"read":{"label":"#all"},"say":"再次打开日期菜单，选择「{label}」。"},
-    {"id":"all","title":"查看全部用量","do":[["click","#all"]],"focus":"#value","zoom":1.23,"read":{"dates":"#dates","sum":"#value"},"expect":{"sum":"$45.50"},"say":"{dates} 的估值为 {sum}。实际扣费请以账单为准。"}
+  "title": "AgentCost · 查看一段时间的用量",
+  "page": "cost.html",
+  "locale": "zh-CN",
+  "steps": [
+    {
+      "id": "start",
+      "title": "先确认统计区间",
+      "focus": "#pick",
+      "read": {
+        "dates": "#dates",
+        "sum": "#value"
+      },
+      "say": "默认显示 {dates}，示例 API 估值为 {sum}。点击右上角的日期。",
+      "speak": "想看看最近一周的用量？点一下右上角的日期。"
+    },
+    {
+      "id": "range",
+      "title": "选择最近一周",
+      "do": [
+        [
+          "click",
+          "#pick"
+        ]
+      ],
+      "focus": "#week",
+      "zoom": 1.65,
+      "read": {
+        "label": "#week"
+      },
+      "say": "在日期菜单中选择「{label}」，单独查看最近一周的用量。",
+      "speak": "在这个菜单里，选最近七天。"
+    },
+    {
+      "id": "week",
+      "title": "核对近 7 天的估值",
+      "do": [
+        [
+          "click",
+          "#week"
+        ]
+      ],
+      "focus": "#value",
+      "zoom": 1.32,
+      "read": {
+        "dates": "#dates",
+        "sum": "#value"
+      },
+      "expect": {
+        "sum": "$6.93",
+        "dates": "2026年12月6日–12日"
+      },
+      "say": "{dates} 的 API 估值为 {sum}。这里使用虚构费率。",
+      "speak": "按示例单价来算，这一周的用量折合{sum}。"
+    },
+    {
+      "id": "menu",
+      "title": "切换到完整记录",
+      "do": [
+        [
+          "click",
+          "#pick"
+        ]
+      ],
+      "focus": "#all",
+      "zoom": 1.65,
+      "read": {
+        "label": "#all"
+      },
+      "say": "再次打开日期菜单，选择「{label}」。",
+      "speak": "再打开日期菜单，这次选全部。"
+    },
+    {
+      "id": "all",
+      "title": "查看全部用量",
+      "do": [
+        [
+          "click",
+          "#all"
+        ]
+      ],
+      "focus": "#value",
+      "zoom": 1.23,
+      "read": {
+        "dates": "#dates",
+        "sum": "#value"
+      },
+      "expect": {
+        "sum": "$45.50"
+      },
+      "say": "{dates} 的估值为 {sum}。实际扣费请以账单为准。",
+      "speak": "算上所有记录，估值是{sum}。实际扣费，要看账单。"
+    }
   ]
 }

@@ -43,12 +43,27 @@ node cli.mjs render build/first -o build/recorded --audio my-voice
 
 Choose one export. Supply FFmpeg as described above. **render** reads the passing result.json and corresponding PNGs. It regenerates the player and video without loading the app. Keep those files together. For new screenshots or changed claims, rerun the recipe.
 
-- **--narrate** uses macOS say with Tingting for Chinese and Samantha for English. Use installed voices for local previews.
+- **--narrate** selects an installed local engine in this order: Qwen3-TTS, Kokoro, then macOS system speech. Use **--voice qwen:serena**, **--voice kokoro:62** or **--voice system** to pin a voice. An explicit selection fails if unavailable.
 - **--audio DIR** takes one WAV recording per step ID, such as my-voice/week.wav. Use recordings you can share for public releases.
 - **--video** on quick or run makes a silent video. The narration options also work directly on quick and run and imply video export.
-- Each slide defaults to five seconds. Set seconds from 2 to 60 per step. A longer recording extends its scene automatically. timing.json and guide.vtt follow the resulting frame boundaries.
+- Silent slides and supplied WAVs default to a five-second minimum. Synthesized scenes follow speech with a 2.6-second minimum. Set seconds from 2 to 60 per step. A longer recording extends its scene automatically. timing.json and guide.vtt follow the resulting frame boundaries.
 
 Each run needs a new output directory. The drift example writes build/changes/review/index.html with intentionally altered dates, a wrong price and a missing control. Give it another folder as an argument on subsequent runs. The two HTML fixtures use synthetic data from longint2's [AgentCost Local](https://github.com/longint2/agentcost-local) and [OpenSheetDiff](https://github.com/longint2/opensheetdiff) under MIT.
+
+## Optional local narration
+
+Use Python 3.12 or 3.13. Install one model in this checkout. Both setup commands download dependencies and weights. Synthesis uses local files. You can still use --audio without Python.
+
+```sh
+# Apple Silicon, approximately 2.3 GB of weights
+python3 tools/setup_voice.py --qwen
+# Smaller alternative, approximately 147 MB download
+python3 tools/setup_voice.py
+```
+
+The [Qwen3-TTS MLX model](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit) defaults to Serena in Chinese and Ryan in English. Vivian, Uncle_Fu and Aiden are also available. [Kokoro v1.1](https://github.com/k2-fsa/sherpa-onnx/issues/1942) accepts speaker IDs 0 through 102. For an offline model archive, pass the verified kokoro-int8-multi-lang-v1_1.tar.bz2 path to setup_voice.py.
+
+Keep exact details in **say** and add an optional **speak** line for narration, such as `"speak": "At these rates, that works out to {estimate}."`. Both fields use the same named facts. The VTT follows the spoken copy when synthesizing. Check number pronunciation and speaker consistency before sharing. Re-run the recipe once to capture new lines before using render.
 
 ## Give an agent a short, replayable task
 
@@ -96,7 +111,7 @@ Checks cover declared text, captions, step titles, order and membership. They ca
 
 ## Context measurement
 
-The two five-step Chinese examples returned 30 and 31 text tokens on success versus 519 and 468 for their minified result files. The optional script test/context.mjs counts both via js-tiktoken 1.0.21 with o200k_base. Install it separately with `npm install --no-save --package-lock=false js-tiktoken@1.0.21`, then run `node test/context.mjs`. Output paths are normalized. These figures describe two ways of reading the same result. They exclude authoring, images, retries and model calls. No end-to-end savings have been measured.
+The two five-step Chinese examples returned 30 and 31 text tokens on success versus 616 and 569 for their minified result files. The optional script test/context.mjs counts both via js-tiktoken 1.0.21 with o200k_base. Install it separately with `npm install --no-save --package-lock=false js-tiktoken@1.0.21`, then run `node test/context.mjs`. Output paths are normalized. These figures describe two ways of reading the same result. They exclude authoring, images, retries and model calls. No end-to-end savings have been measured.
 
 Run the full video integration test with `STEPREEL_VIDEO_TEST=1 npm test` on a machine with FFmpeg. The test deletes the temporary app before rendering a WAV-backed movie and checks the subtitle boundary and audio.
 

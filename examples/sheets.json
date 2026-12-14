@@ -1,11 +1,101 @@
 {
-  "title":"OpenSheetDiff · 定位一笔订单的变化",
-  "page":"sheets.html","locale":"zh-CN",
-  "steps":[
-    {"id":"start","title":"载入练习数据","focus":"#demo","read":{"label":"#demo"},"say":"选择「{label}」，用两份虚构订单表练习对账。"},
-    {"id":"compare","title":"按订单号匹配","do":[["click","#demo"]],"focus":"#compare","read":{"action":"#compare"},"say":"确认主键是 order_id，金额列为 amount，然后选择「{action}」。"},
-    {"id":"changes","title":"先看差异总数","do":[["click","#compare"]],"focus":"#totals","read":{"add":".card.added b","remove":".card.removed b","edit":".card.changed b"},"expect":{"add":"2","remove":"1","edit":"3"},"say":"本次对比发现 {add} 条新增、{remove} 条删除、{edit} 条修改。点击「修改」。"},
-    {"id":"filter","title":"只看修改过的订单","do":[["click","#tabs button:nth-child(2)"]],"focus":"#query","zoom":1.22,"read":{"n":"#count"},"expect":{"n":"3 条记录"},"say":"筛选后有 {n}。在搜索框中输入 SO-1048。"},
-    {"id":"find","title":"确认修改前后的金额","do":[["fill","#query","SO-1048"]],"focus":"#table .data","zoom":1.4,"read":{"key":"#table .key","before":"#table .old","after":"#table .new"},"expect":{"key":"SO-1048","before":"148.00","after":"184.00"},"say":"订单 {key} 的金额从 {before} 变成了 {after}。"}
+  "title": "OpenSheetDiff · 定位一笔订单的变化",
+  "page": "sheets.html",
+  "locale": "zh-CN",
+  "steps": [
+    {
+      "id": "start",
+      "title": "载入练习数据",
+      "focus": "#demo",
+      "read": {
+        "label": "#demo"
+      },
+      "say": "选择「{label}」，用两份虚构订单表练习对账。",
+      "speak": "两份订单表，到底哪儿改了？先载入示例。"
+    },
+    {
+      "id": "compare",
+      "title": "按订单号匹配",
+      "do": [
+        [
+          "click",
+          "#demo"
+        ]
+      ],
+      "focus": "#compare",
+      "read": {
+        "action": "#compare"
+      },
+      "say": "确认主键是 order_id，金额列为 amount，然后选择「{action}」。",
+      "speak": "用订单号把两张表对齐，然后点开始对比。"
+    },
+    {
+      "id": "changes",
+      "title": "先看差异总数",
+      "do": [
+        [
+          "click",
+          "#compare"
+        ]
+      ],
+      "focus": "#totals",
+      "read": {
+        "add": ".card.added b",
+        "remove": ".card.removed b",
+        "edit": ".card.changed b"
+      },
+      "expect": {
+        "add": "2",
+        "remove": "1",
+        "edit": "3"
+      },
+      "say": "本次对比发现 {add} 条新增、{remove} 条删除、{edit} 条修改。点击「修改」。",
+      "speak": "新增{add}笔，删除{remove}笔，还有{edit}笔改过。咱们看看改了什么。"
+    },
+    {
+      "id": "filter",
+      "title": "只看修改过的订单",
+      "do": [
+        [
+          "click",
+          "#tabs button:nth-child(2)"
+        ]
+      ],
+      "focus": "#query",
+      "zoom": 1.22,
+      "read": {
+        "n": "#count"
+      },
+      "expect": {
+        "n": "3 条记录"
+      },
+      "say": "筛选后有 {n}。在搜索框中输入 SO-1048。",
+      "speak": "点修改，再搜一下屏幕上这个订单号。"
+    },
+    {
+      "id": "find",
+      "title": "确认修改前后的金额",
+      "do": [
+        [
+          "fill",
+          "#query",
+          "SO-1048"
+        ]
+      ],
+      "focus": "#table .data",
+      "zoom": 1.4,
+      "read": {
+        "key": "#table .key",
+        "before": "#table .old",
+        "after": "#table .new"
+      },
+      "expect": {
+        "key": "SO-1048",
+        "before": "148.00",
+        "after": "184.00"
+      },
+      "say": "订单 {key} 的金额从 {before} 变成了 {after}。",
+      "speak": "这笔订单的金额，从{before}改成了{after}。"
+    }
   ]
 }

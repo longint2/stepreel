@@ -44,9 +44,24 @@ node cli.mjs render build/first -o build/spoken --narrate
 node cli.mjs render build/first -o build/recorded --audio my-voice
 ```
 
-- macOS 上的 --narrate 使用已安装的 Tingting 或 Samantha 语音，支持中文与英文预览。
+- --narrate 优先使用已安装的 Qwen3-TTS，其次使用 Kokoro，最后使用 macOS 系统语音。也可用 --voice qwen:serena、--voice qwen:vivian、--voice kokoro:62 或 --voice system 指定。
 - --audio 接收按步骤 id 命名的 WAV 文件，如 my-voice/week.wav。公开演示请使用拥有发布权限的录音。
 - run 和 quick 也能直接加 --narrate 或 --audio。可用 seconds 指定单步播放时长，范围为 2 到 60 秒。长配音会自动延长对应镜头，字幕时间同步调整。
+
+## 可选的本地语音模型
+
+用 Python 3.12 或 3.13 安装一种即可。安装时下载模型与依赖，合成时在本机运行。仅用自备录音时无需安装 Python。
+
+```sh
+# Apple 芯片 Mac，约 2.3 GB 模型
+python3 tools/setup_voice.py --qwen
+# 轻量备选，模型压缩包约 147 MB
+python3 tools/setup_voice.py
+```
+
+[Qwen3-TTS](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit) 默认中文 Serena、英文 Ryan。[Kokoro](https://github.com/k2-fsa/sherpa-onnx/issues/1942) 可指定 0 到 102 号音色。已下载压缩包的用户可把 kokoro-int8-multi-lang-v1_1.tar.bz2 作为安装脚本参数。
+
+在配方中用 say 保留屏幕上的精确信息，用可选的 speak 写口语化讲稿，两者均可引用同一组字段。例如 `"speak": "按示例单价算，这七天折合{sum}。"`。修改讲稿后先用 run 重新生成，切换音色时可直接用 render。合成语音时 VTT 使用讲稿，时长跟随语音，默认最短约 2.6 秒。发布前请试听数字读法和不同镜头间的音色。
 
 ## 交给 Agent 使用
 

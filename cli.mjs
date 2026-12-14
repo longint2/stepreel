@@ -10,6 +10,7 @@ const help = `StepReel 0.2.0
   stepreel quick PAGE --click SELECTOR [--click SELECTOR] --result SELECTOR -o NEW_DIR
   stepreel run RECIPE -o NEW_DIR [--against RESULT.json] [--video | --narrate | --audio WAV_DIR]
   stepreel render CAPTURE_DIR -o NEW_DIR [--narrate | --audio WAV_DIR]
+  --voice qwen | kokoro | system   Choose the local narrator (implies --narrate)
 Use trusted local files or loopback demo pages only. Video uses FFmpeg with libx264.
 Exit 0 completed, 1 review or blocked, 2 setup error.`;
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -22,6 +23,7 @@ async function main() {
       result: { type: 'string' },
       audio: { type: 'string' },
       narrate: { type: 'boolean' },
+      voice: { type: 'string' },
       do: { type: 'string' },
       out: { type: 'string', short: 'o' },
       against: { type: 'string' },
@@ -33,6 +35,7 @@ async function main() {
   const [cmd, file] = args;
   if (v.help || !cmd) return console.log(help);
   if (args.length !== 2 || !['map', 'run', 'render', 'quick'].includes(cmd)) throw Error(help);
+  if (v.voice !== undefined) v.narrate = true;
   const asMovie = v.video || v.narrate || v.audio || cmd === 'render';
   if ((v.audio !== undefined && !v.audio.trim()) || (v.audio && v.narrate)) throw Error(help);
   if (cmd !== 'quick' && (v.click || v.title || v.result)) throw Error(help);

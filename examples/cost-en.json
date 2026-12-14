@@ -1,5 +1,5 @@
 {
-  "title": "AgentCost \u00b7 Review usage by date",
+  "title": "AgentCost · Review usage by date",
   "page": "cost.html",
   "locale": "en-US",
   "steps": [
@@ -11,7 +11,8 @@
         "dates": "#dates",
         "sum": "#value"
       },
-      "say": "The report opens on {dates} with an estimate of {sum}. Click the date picker."
+      "say": "The report opens on {dates} with an estimate of {sum}. Click the date picker.",
+      "speak": "How much did you use last week? Start with the date in the top right."
     },
     {
       "id": "range",
@@ -27,7 +28,8 @@
       "read": {
         "label": "#week"
       },
-      "say": "Choose \u201c{label}\u201d to inspect the latest week."
+      "say": "Choose “{label}” to inspect the latest week.",
+      "speak": "Choose Last Seven Days."
     },
     {
       "id": "week",
@@ -46,9 +48,10 @@
       },
       "expect": {
         "sum": "$6.93",
-        "dates": "Dec 6 \u2013 12, 2026"
+        "dates": "Dec 6 – 12, 2026"
       },
-      "say": "The sample shows {sum} for {dates}. Rates are fictional."
+      "say": "The sample shows {sum} for {dates}. Rates are fictional.",
+      "speak": "At the sample rates, that works out to {sum}."
     },
     {
       "id": "menu",
@@ -64,7 +67,8 @@
       "read": {
         "label": "#all"
       },
-      "say": "Open the calendar again and choose \u201c{label}\u201d."
+      "say": "Open the calendar again and choose “{label}”.",
+      "speak": "For the full history, open the calendar and choose All."
     },
     {
       "id": "all",
@@ -84,7 +88,8 @@
       "expect": {
         "sum": "$45.50"
       },
-      "say": "The estimate for {dates} is {sum}. Check your invoice for actual charges."
+      "say": "The estimate for {dates} is {sum}. Check your invoice for actual charges.",
+      "speak": "That brings the estimate to {sum}. Check your bill for the actual charge."
     }
   ]
 }
